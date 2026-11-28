@@ -1,0 +1,42 @@
+{
+  "name": "jukebox-pix",
+  "productName": "Jukebox Pix",
+  "version": "1.0.0",
+  "description": "Pedidos de música pagos via Live Pix tocando no Spotify",
+  "type": "module",
+  "main": "src/main.js",
+  "author": "Reynventando",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "gg.reynventando.jukeboxpix",
+    "productName": "Jukebox Pix",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1046"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  }
+}
